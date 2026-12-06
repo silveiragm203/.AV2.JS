@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<!--
+    Tecnologia Web II - AV2
+    Aluno: Felipe Silveira Mello
+-->
+<head>
+    <title>Estufa - Login</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container py-5">
+        <div class="cartao-estufa mx-auto p-4 shadow-sm">
+            <h1 class="h2 mb-1">Estufa Viva</h1>
+            <p class="mb-4">Entre para cuidar das suas plantas.</p>
+
+            <div class="mb-3">
+                <label for="txtEmail" class="form-label">E-mail</label>
+                <input id="txtEmail" type="email" class="form-control" placeholder="voce@exemplo.com" autofocus>
+            </div>
+            <div class="mb-3">
+                <label for="txtSenha" class="form-label">Senha</label>
+                <input id="txtSenha" type="password" class="form-control" placeholder="Digite sua senha">
+            </div>
+
+            <p class="mb-3"><a id="lnkCadastrar" href="cadastrar-usuario.html">Cadastrar usuário</a></p>
+
+            <div id="txtMensagem" aria-live="polite"></div>
+
+            <div class="d-flex gap-2">
+                <button id="btnEntrar" type="button" class="btn btn-folha flex-fill" onclick="entrar()">Entrar no sistema</button>
+                <button id="btnEncerrar" type="button" class="btn btn-terra flex-fill" onclick="encerrar()">Encerrar</button>
+            </div>
+        </div>
+    </main>
+
+    <script type="text/javascript">
+        function entrar() {
+            const email = document.getElementById('txtEmail').value.trim();
+            const senha = document.getElementById('txtSenha').value;
+            let mensagem;
+
+            if (email == "") {
+                mensagem = "Preencha o e-mail.";
+                document.getElementById('txtEmail').focus();
+            } else if (senha == "") {
+                mensagem = "Preencha a senha.";
+                document.getElementById('txtSenha').focus();
+            } else {
+                const emailCadastrado = sessionStorage.getItem("emailUsuario");
+                const senhaCadastrada = sessionStorage.getItem("senhaUsuario");
+                if (emailCadastrado === null) {
+                    mensagem = "Nenhum usuário cadastrado. Use o link de cadastro abaixo.";
+                } else if (email === emailCadastrado && senha === senhaCadastrada) {
+                    location.assign("menu.html");
+                    return;
+                } else {
+                    mensagem = "E-mail ou senha incorretos. Confira os dados e tente novamente.";
+                }
+            }
+            document.getElementById("txtMensagem").innerHTML =
+                `<div class="alert alert-danger" role="alert">${mensagem}</div>`;
+        }
+
+        function encerrar() {
+            location.replace("encerrar.html");
+        }
+    </script>
+</body>
+
+</html>

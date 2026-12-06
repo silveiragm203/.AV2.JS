@@ -1,0 +1,45 @@
+/* Identidade visual da Estufa Viva complementa o Bootstrap*/
+:root {
+    --musgo-claro: #eef3ea;
+    --verde-folha: #2f6b4f;
+    --verde-escuro: #1f2d22;
+    --terra: #8a5a3c;
+}
+body {
+    background: var(--musgo-claro);
+    color: var(--verde-escuro);
+}
+h1, h2, .navbar-brand {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--verde-escuro);
+}
+.cartao-estufa {
+    max-width: 460px;
+    background: #fff;
+    border: 1px solid #cddbc6;
+    border-radius: 12px;
+}
+.btn-folha {
+    background: var(--verde-folha);
+    border-color: var(--verde-folha);
+    color: #fff;
+}
+.btn-folha:hover, .btn-folha:focus {
+    background: #245540;
+    border-color: #245540;
+    color: #fff;
+}
+.btn-terra {
+    background: transparent;
+    border-color: var(--terra);
+    color: var(--terra);
+}
+.btn-terra:hover, .btn-terra:focus {
+    background: var(--terra);
+    color: #fff;
+}
+a { color: var(--verde-folha); }
+.form-control:focus {
+    border-color: var(--verde-folha);
+    box-shadow: 0 0 0 .25rem rgba(47, 107, 79, .25);
+}
