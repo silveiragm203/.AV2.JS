@@ -4,7 +4,7 @@ class PlantaEstufa {
     #local;
     #cor;
     #quantidadeVasos;
-    // ---------- Construtor ----------
+
     constructor() {
         this.#nome = "";
         this.#especie = "";
@@ -13,14 +13,11 @@ class PlantaEstufa {
         this.#quantidadeVasos = 0;
     }
 
-    // ---------- Getters ----------
     get nome() { return this.#nome; }
     get especie() { return this.#especie; }
     get local() { return this.#local; }
     get cor() { return this.#cor; }
     get quantidadeVasos() { return this.#quantidadeVasos; }
-
-    // ---------- Cadastro e consulta (sessionStorage) ----------
 
     cadastrar(nome, especie, local, cor, quantidadeVasos) {
         this.#nome = nome;
@@ -31,7 +28,6 @@ class PlantaEstufa {
         this.#gravar();
     }
 
-    /** Carrega os dados do sessionStorage. Retorna false se não há planta cadastrada. */
     obterDados() {
         const dados = sessionStorage.getItem("planta");
         if (dados === null) {
@@ -46,9 +42,6 @@ class PlantaEstufa {
         return true;
     }
 
-    // ---------- Métodos públicos do atributo numérico ----------
-
-    // Aumenta a quantidade de vasos. Retorna { sucesso, mensagem }. //
     plantarVasos(quantidade) {
         if (!this.obterDados()) {
             return { sucesso: false, mensagem: "Cadastre a planta antes de plantar vasos." };
@@ -69,7 +62,6 @@ class PlantaEstufa {
         };
     }
 
-    /** Reduz a quantidade de vasos (sem ficar negativo). Retorna { sucesso, mensagem }. */
     doarVasos(quantidade) {
         if (!this.obterDados()) {
             return { sucesso: false, mensagem: "Cadastre a planta antes de doar vasos." };
@@ -96,9 +88,6 @@ class PlantaEstufa {
         };
     }
 
-    // ---------- Apoio interno ----------
-
-    /** Método privado: grava o objeto no sessionStorage. */
     #gravar() {
         sessionStorage.setItem("planta", JSON.stringify({
             nome: this.#nome,
